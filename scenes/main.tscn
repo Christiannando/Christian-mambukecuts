@@ -1,0 +1,60 @@
+[gd_scene load_steps=10 format=3 uid="uid://cjtbbcmdkpqj1x2"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_xvbvn"]
+[ext_resource type="Script" path="res://scripts/world.gd" id="2_ggjhr"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="3_yqazv"]
+[ext_resource type="Script" path="res://scripts/day_night_cycle.gd" id="4_day_night"]
+[ext_resource type="Script" path="res://scripts/enemy_spawner.gd" id="5_enemy_spawner"]
+[ext_resource type="Script" path="res://scripts/crafting_manager.gd" id="6_crafting"]
+
+[sub_resource type="CapsuleShape3D" id="1"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CylinderMesh" id="2"]
+height = 1.8
+radius = 0.4
+
+[node name="Main" type="Node3D"]
+
+[node name="World" type="Node3D" parent="."]
+script = SubResource("2_ggjhr")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+position = Vector3(0, 3, 0)
+script = SubResource("1_xvbvn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+current = true
+
+[node name="RayCast3D" type="RayCast3D" parent="Player"]
+enabled = true
+collision_mask = 1
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = SubResource("3_yqazv")
+
+[node name="DayNightCycle" type="Node3D" parent="."]
+script = SubResource("4_day_night")
+
+[node name="EnemySpawner" type="Node3D" parent="."]
+script = SubResource("5_enemy_spawner")
+
+[node name="CraftingManager" type="Node3D" parent="."]
+script = SubResource("6_crafting")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(10, 20, 10)
+rotation = Vector3(-0.785398, -0.785398, 0)
+energy_multiplier = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Environment" type="Environment" parent="WorldEnvironment"]
+background_mode = 1
+background_color = Color(0.529412, 0.808824, 0.921569, 1)
+ambient_light_source = 1
+ambient_light_energy = 1.2
