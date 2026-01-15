@@ -1,4 +1,4 @@
-/workspaces/Christian-mambukecuts/scripts/extends Node3D
+extends Node3D
 class_name CraftingManager
 
 # Crafting recipes
